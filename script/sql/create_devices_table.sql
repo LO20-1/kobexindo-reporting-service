@@ -1,0 +1,11 @@
+CREATE TABLE `device` (
+  `ID` bigint NOT NULL AUTO_INCREMENT,
+  `DEVICE_NAME` varchar(45),
+  `DEVICE_ID` bigint NOT NULL,
+  `CREATED_BY` varchar(255) DEFAULT NULL,
+  `CREATED_DATE` datetime NOT NULL DEFAULT (now()),
+  `LAST_MODIFIED_BY` varchar(255) DEFAULT NULL,
+  `LAST_MODIFIED_DATE` datetime DEFAULT NULL,
+  PRIMARY KEY (`ID`),
+  UNIQUE KEY `device_unique` (`DEVICE_ID`)
+);

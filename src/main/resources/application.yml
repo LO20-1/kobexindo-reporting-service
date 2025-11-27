@@ -1,0 +1,69 @@
+app:
+  source:
+    mqtt:
+      broker-url: ${SOURCE_MQTT_BROKER_URL}
+      client-id: ${SOURCE_MQTT_CLIENT_ID}
+      topic-plm: ${SOURCE_MQTT_TOPIC_PLM}
+      topic-plm-oht: ${SOURCE_MQTT_TOPIC_PLM_OHT}
+      topic-exca: ${SOURCE_MQTT_TOPIC_EXCA}
+      username: ${SOURCE_MQTT_USERNAME}
+      password: ${SOURCE_MQTT_PASSWORD}
+  cors:
+    allowed-origin: ${CORS_ALLOWED_ORIGINS}
+    allowed-method: ${CORS_ALLOWED_METHODS}
+    allowed-header: ${CORS_ALLOWED_HEADERS}
+    exposed-header: ${CORS_EXPOSED_HEADERS}
+  cron:
+    daily-email: ${CRON_DAILY_EMAIL}
+    delete-report: ${CRON_DELETE_REPORT}
+    flespi-plugin-oht: ${CRON_FLESPI_PLUGIN_OHT}
+    flespi-plugin-dt: ${CRON_FLESPI_PLUGIN_DT}
+    gsheet:
+      monitor-device: ${CRON_GSHEET_MONITOR_DEVICE}
+  swagger:
+    title: Kobexindo Reporting Service
+    desc: Kobexindo API Documentation
+    version: 0.0.1
+  jwt:
+    secret: ${JWT_SECRET_KEY}
+  lacak:
+    endpoint: "https://live.lacak.io/api"
+    hash: ${APP_LACAK_HASH}
+  gsheet:
+    id: ${APP_GSHEET_ID}
+
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: info, health, prometheus
+
+spring:
+  mail:
+    host: ${SPRING_MAIL_HOTSPOT}
+    username: ${SPRING_MAIL_USERNAME}
+    password: ${SPRING_MAIL_PASSWORD}
+    properties: 
+      mail:
+        transport:
+          protocol: smtp
+        smtp:
+          port: ${SPRING_MAIL_PORT}
+          auth: true
+          starttls:
+            enable: true
+            equired: true
+  jpa:
+    hibernate:
+      ddl-auto: none
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://${MYSQL_DB_HOST:localhost}:${MYSQL_DB_PORT}/${MYSQL_DB_DBNAME}
+    username: ${MYSQL_DB_USERNAME}
+    password: ${MYSQL_DB_PASSWORD}

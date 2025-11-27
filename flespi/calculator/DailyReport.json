@@ -1,0 +1,85 @@
+{
+    "intervals_ttl": 31536000,
+    "update_delay": 30,
+    "update_period": 864000,
+    "update_onchange": true,
+    "messages_source": {
+      "source": "device"
+    },
+    "validate_message": "",
+    "validate_interval": "",
+    "name": "KOBEXINDO Daily Report",
+    "selectors": [
+      {
+        "expression": "tonase.status",
+        "merge_unknown": true,
+        "method": "change",
+        "type": "expression"
+      }
+    ],
+    "intervals_rotate": 0,
+    "counters": [
+      {
+        "format": "%d %b %Y",
+        "interval": "begin",
+        "name": "date",
+        "type": "datetime"
+      },
+      {
+        "format": "%H:%M:%S",
+        "interval": "begin",
+        "name": "time",
+        "type": "datetime",
+        "validate_message": ""
+      },
+      {
+        "expression": "tonase.status",
+        "method": "first",
+        "name": "status",
+        "type": "expression"
+      },
+      {
+        "expression": "position.speed>3",
+        "method": "duration",
+        "name": "travelTime",
+        "type": "expression"
+      },
+      {
+        "expression": "tonase.data",
+        "method": "average",
+        "name": "payload",
+        "type": "expression"
+      },
+      {
+        "expression": "timestamp",
+        "method": "duration",
+        "name": "durationTime",
+        "type": "expression"
+      },
+      {
+        "expression": "position.speed<3",
+        "method": "duration",
+        "name": "stopTime",
+        "type": "expression"
+      },
+      {
+        "expression": "position.speed",
+        "method": "average",
+        "name": "averageSpeed",
+        "type": "expression"
+      },
+      {
+        "expression": "position.speed",
+        "method": "maximum",
+        "name": "maxSpeed",
+        "type": "expression"
+      },
+      {
+        "expression": "vehicle.mileage",
+        "method": "difference",
+        "name": "mileage",
+        "type": "expression"
+      }
+    ],
+    "timezone": "Asia/Jakarta"
+  }

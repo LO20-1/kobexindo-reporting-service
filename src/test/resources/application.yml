@@ -1,0 +1,20 @@
+spring:
+  profiles:
+    active: test
+  datasource:
+    driverClassName: org.h2.Driver
+    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;MODE=MySQL
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+
+app:
+  source:
+    mqtt:
+      broker-url: tcp://broker.hivemq.com:1883
+      client-id: test-hivemq-43
+      topic: placeholder
+      username: placeholder
+      password: placeholder

@@ -1,0 +1,14 @@
+{
+    "id": 1038015,
+    "required": false,
+    "enabled": true,
+    "validate_message": "",
+    "item_type": 11,
+    "name": "HexTonaseParser",
+    "configuration": {
+      "code": "0 ==> $i\noptional .user.data.hex ==> %hexstr ==> input:\n\t<\"[\">\n\t[until=\"]\"] ==> split[\",\"] ==> foreach:\n\t\tswitch[$i]:\n\t\t\t0:\n\t\t\t\t%text ==> trimleft[\"[\"] ==> %double ==> #tonase[index=$i]\n\t\t\t4:\n\t\t\t\t%text ==> %double ==> #tonase.data\n\t\t\t5:\n\t\t\t\t%text ==> $status\n\t\t\t\tswitch[$status]:\n\t\t\t\t\t\"L\": \n\t\t\t\t\t\t\"Load\" ==> #tonase.status\n\t\t\t\t\t\"H\": \n\t\t\t\t\t\t\"Haul\" ==> #tonase.status\n\t\t\t\t\t\"D\": \n\t\t\t\t\t\t\"Dump\" ==> #tonase.status\n\t\t\t\t\t\"R\": \n\t\t\t\t\t\t\"Return\" ==> #tonase.status\n\t\t\t10:\n\t\t\t\t%text ==> #tonase.date\n\t\t\t11:\n\t\t\t\t%text ==> #tonase.time\n\t\t\tdefault:\n\t\t\t\t%text ==> %double ==> #tonase[index=$i]\n\t\t$i + 1 ==> $i\n\t<\"\\n\\r\">"
+    },
+    "priority": 0,
+    "type_id": 1,
+    "timezone": "UTC"
+  }

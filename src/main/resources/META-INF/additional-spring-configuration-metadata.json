@@ -1,0 +1,47 @@
+{"properties": [
+  {
+    "name": "app.source.mqtt.broker-url",
+    "type": "java.lang.String",
+    "description": "A description for 'app.source.mqtt.broker-url'"
+  },
+  {
+    "name": "app.source.mqtt.client-id",
+    "type": "java.lang.String",
+    "description": "A description for 'app.source.mqtt.client-id'"
+  },
+  {
+    "name": "app.source.mqtt.topic",
+    "type": "java.lang.String",
+    "description": "A description for 'app.source.mqtt.topic'"
+  },
+  {
+    "name": "app.source.mqtt.username",
+    "type": "java.lang.String",
+    "description": "A description for 'app.source.mqtt.username'"
+  },
+  {
+    "name": "app.source.mqtt.password",
+    "type": "java.lang.String",
+    "description": "A description for 'app.source.mqtt.password'"
+  },
+  {
+    "name": "app.cors.allowed-origin",
+    "type": "java.lang.String",
+    "description": "A description for 'app.cors.allowed-origin'"
+  },
+  {
+    "name": "app.cors.exposed-header",
+    "type": "java.lang.String",
+    "description": "A description for 'app.cors.exposed-header'"
+  },
+  {
+    "name": "app.cors.allowed-header",
+    "type": "java.lang.String",
+    "description": "A description for 'app.cors.allowed-header'"
+  },
+  {
+    "name": "app.cors.allowed-method",
+    "type": "java.lang.String",
+    "description": "A description for 'app.cors.allowed-method'"
+  }
+]}
